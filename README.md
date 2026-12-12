@@ -1,3 +1,9 @@
+## About this project
+
+Declarative JavaFX framework (Java 17) that builds screens from annotations instead of FXML, resolving layout, validation and event binding at runtime via reflection. Includes five layers of automated tests, with snapshot testing.
+
+---
+
 # CallbackFX
 
 Framework JavaFX declarativo (Java 17) que monta telas a partir de anotações — sem FXML.
