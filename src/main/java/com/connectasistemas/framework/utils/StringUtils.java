@@ -25,16 +25,20 @@ public class StringUtils {
             if (template.charAt(i) == '%' && i + 1 < template.length() && Character.isDigit(template.charAt(i + 1))) {
                 result.append(template, lastIndex, i);
 
-                int argIndex = Character.getNumericValue(template.charAt(i + 1)) - 1;
+                int end = i + 1;
+                while (end < template.length() && Character.isDigit(template.charAt(end))) {
+                    end++;
+                }
+                int argIndex = Integer.parseInt(template.substring(i + 1, end)) - 1;
 
                 if (argIndex >= 0 && argIndex < args.length) {
                     result.append(args[argIndex] != null ? args[argIndex].toString() : "null");
                 } else {
-                    result.append('%').append(template.charAt(i + 1));
+                    result.append(template, i, end);
                 }
 
-                lastIndex = i + 2;
-                i++;
+                lastIndex = end;
+                i = end - 1;
             }
         }
 
