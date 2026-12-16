@@ -133,6 +133,14 @@ class StringUtilsTest {
         assertEquals(template, StringUtils.replaceParams(template), "Sem args deve retornar template");
     }
 
+    @Test
+    @DisplayName("replaceParams substitui marcadores com dois digitos")
+    void shouldReplaceTwoDigitParams() {
+        String resultado = StringUtils.replaceParams("%10 e %11 e %1",
+                "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k");
+        assertEquals("j e k e a", resultado, "Marcador %10 deve apontar para o decimo argumento");
+    }
+
     // ---- trim ----
 
     @Test
